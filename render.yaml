@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: brazil-meat-grains-trade
+    runtime: python
+    plan: free
+    buildCommand: python prepare_render.py
+    startCommand: python dashboard_server.py --no-browser
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOW_SHUTDOWN
+        value: "0"
+      - key: DASHBOARD_USER
+        value: viewer
+      - key: DASHBOARD_PASSWORD
+        sync: false

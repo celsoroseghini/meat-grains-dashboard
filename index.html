@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-active-metric="revenue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Brazil Meat &amp; Grains Trade</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M9 34h46l-6 13H17L9 34Z"/><path d="M20 20h25v14H20V20Zm8-9h10v9H28v-9Z"/><path d="M14 52c5 3 10 3 15 0 5 3 10 3 15 0 4 2 8 3 12 1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="brand-copy">
+          <p class="brand-name">Celso Roseghini, PhD</p>
+          <h1>Intelligence Dashboards</h1>
+        </div>
+      </div>
+
+      <div class="filter-heading">
+        <span>Filters</span>
+        <button id="resetFilters" class="text-button" type="button">Reset</button>
+      </div>
+      <div class="filters">
+        <label>Year<select id="year"></select></label>
+        <div class="filter-field"><span>Month</span><select id="month" multiple></select></div>
+        <input type="hidden" id="flow" value="Import">
+        <div class="filter-field"><span>Category</span><select id="category" multiple></select></div>
+        <div class="filter-field"><span>Group</span><select id="group" multiple></select></div>
+        <div class="filter-field"><span>Product</span><select id="product" multiple></select></div>
+        <div class="filter-field"><span>Country</span><select id="country" multiple></select></div>
+        <div class="filter-field"><span>State</span><select id="state" multiple></select></div>
+        <div class="filter-field"><span>Transport mode</span><select id="transport" multiple></select></div>
+        <div class="filter-field"><span>Port group</span><select id="port" multiple></select></div>
+        <div class="filter-field"><span>NCM</span><select id="ncm" multiple></select></div>
+      </div>
+      <div class="sidebar-note">
+        <span class="pulse"></span>
+        <span id="dataStatus">Loading data…</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Toggle filters">☰</button>
+        <div class="topbar-title">
+          <h2 id="periodTitle">Brazil Meat &amp; Grains Trade • Imports</h2>
+        </div>
+        <div class="top-controls">
+          <div class="export-actions">
+            <button type="button" id="exportPdf">Print / PDF</button>
+            <button type="button" id="exportExcel">Excel (CSV)</button>
+          </div>
+          <div class="control-row">
+            <div class="flow-switch" aria-label="Trade flow">
+              <button type="button" data-flow="Import" class="active">Imports</button>
+              <button type="button" data-flow="Export">Exports</button>
+            </div>
+            <div class="metric-switch" aria-label="Chart metric">
+              <button type="button" data-metric="revenue" class="active">Revenue</button>
+              <button type="button" data-metric="volume">Volume</button>
+              <button type="button" data-metric="price">Price</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard-section overview-section">
+        <div class="section-heading dashboard-section-heading"><h3>Market overview</h3></div>
+        <article class="executive-brief">
+          <div class="brief-icon">i</div>
+          <div><p class="eyebrow">EXECUTIVE BRIEF</p><p id="executiveBrief">Analyzing the current selection…</p></div>
+        </article>
+
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="kpi-card accent-blue"><div class="kpi-label">FOB revenue</div><div class="kpi-value" id="kpiRevenue">—</div><div class="kpi-change" id="changeRevenue">—</div></article>
+          <article class="kpi-card accent-green"><div class="kpi-label">Volume</div><div class="kpi-value" id="kpiVolume">—</div><div class="kpi-change" id="changeVolume">—</div></article>
+          <article class="kpi-card accent-amber"><div class="kpi-label">Average price</div><div class="kpi-value" id="kpiPrice">—</div><div class="kpi-change" id="changePrice">—</div></article>
+          <article class="kpi-card accent-slate"><div class="kpi-label">Trade records</div><div class="kpi-value" id="kpiRecords">—</div><div class="kpi-change" id="changeRecords">—</div></article>
+          <article class="kpi-card accent-focus" id="focusKpiCard"><div class="kpi-label" id="focusKpiLabel">Market concentration</div><div class="kpi-value" id="focusKpiValue">—</div><div class="kpi-change" id="focusKpiChange">—</div></article>
+        </section>
+
+        <div class="section-heading dashboard-section-heading"><h3>Momentum</h3></div>
+        <section class="dashboard-grid overview-grid">
+          <article class="panel trend-panel"><div class="panel-heading"><div><p class="eyebrow">YEAR COMPARISON</p><h3 id="trendTitle">Revenue by month</h3></div><div class="legend"><span class="current"></span><span id="legendCurrent">Current</span><span class="previous"></span><span id="legendPrevious">Previous</span><span class="range"></span><span id="legendRange">5-year range</span></div></div><div id="trendChart" class="chart-area" role="img" aria-label="Monthly trend chart"></div></article>
+          <article class="panel flow-panel"><div class="panel-heading"><div><p class="eyebrow">CATEGORY MIX</p><h3 id="categoryTitle">FOB revenue by category</h3></div></div><div class="donut-wrap"><div class="donut" id="flowDonut"><div><strong id="donutTotal">—</strong><span>Total</span></div></div><div class="flow-legend" id="flowLegend"></div></div></article>
+          <article class="panel annual-panel"><div class="panel-heading"><div><p class="eyebrow">LONG-TERM TREND</p><h3 id="annualTitle">FOB revenue by year</h3><p class="panel-note">The same selected months are applied to every year.</p></div></div><div id="annualChart" class="annual-chart" role="img" aria-label="Annual totals bar chart"></div></article>
+        </section>
+      </section>
+
+      <section class="dashboard-section rankings-section">
+        <div class="section-heading dashboard-section-heading"><h3>Top 10 rankings</h3></div>
+        <section class="dashboard-grid rankings-grid">
+          <article class="panel ranking-panel-quarter"><div class="panel-heading"><div><p class="eyebrow">PORTFOLIO</p><h3>Products</h3></div></div><div class="ranking" id="rankProducts"></div><p class="panel-note panel-note-bottom">Products ranked by the selected metric within the active filters.</p></article>
+          <article class="panel ranking-panel-quarter"><div class="panel-heading"><div><p class="eyebrow">MARKETS</p><h3 id="countryRankingTitle">Countries of origin</h3></div></div><div class="ranking" id="rankCountries"></div><p class="panel-note panel-note-bottom" id="countryRankingNote">Country of origin declared in import records.</p></article>
+          <article class="panel ranking-panel-quarter"><div class="panel-heading"><div><p class="eyebrow" id="stateRankingEyebrow">DESTINATION</p><h3 id="stateRankingTitle">States</h3></div></div><div class="ranking" id="rankStates"></div><p class="panel-note panel-note-bottom" id="stateRankingNote">Destination state declared in the import record.</p></article>
+          <article class="panel ranking-panel-quarter"><div class="panel-heading"><div><p class="eyebrow">LOGISTICS</p><h3 id="portRankingTitle">Ports of arrival</h3></div></div><div class="ranking" id="rankPorts"></div><p class="panel-note panel-note-bottom" id="portRankingNote">Grouped customs gateways used for import entry.</p></article>
+        </section>
+      </section>
+
+      <section class="dashboard-section details-section"><div class="section-heading dashboard-section-heading"><h3>NCM detail</h3></div><section class="dashboard-grid"><article class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>NCM</th><th>Product</th><th>Description</th><th id="metricColumn">Revenue</th></tr></thead><tbody id="ncmTable"></tbody></table></div></article></section></section>
+      <footer><span>Source: Ministério do Desenvolvimento, Indústria, Comércio e Serviços: ComexStat.</span></footer>
+    </main>
+  </div>
+  <div class="loading" id="loading"><div class="spinner"></div><span>Updating view…</span></div>
+  <script src="app.js"></script>
+</body>
+</html>

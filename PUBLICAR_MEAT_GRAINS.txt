@@ -1,0 +1,10 @@
+PUBLICACAO - BRAZIL MEAT & GRAINS TRADE
+
+1. Crie um novo repositorio no GitHub, por exemplo: meat-grains-dashboard.
+2. Envie o conteudo da pasta Render_Deploy para a raiz do repositorio.
+3. Preserve a subpasta data e seus arquivos .part001, .part002 etc.
+4. No Render, crie um novo Blueprint conectado ao repositorio.
+5. Defina DASHBOARD_PASSWORD quando solicitado.
+6. O usuario de acesso sera viewer.
+
+O Render reconstruira automaticamente a base compactada durante o deploy.
